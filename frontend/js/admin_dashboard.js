@@ -15,42 +15,44 @@ async function refreshDashboardCount() {
     }
 }
 
+function waitForAuthUser() {
+    if (auth.currentUser) return Promise.resolve(auth.currentUser);
+    return new Promise(resolve => {
+        const unsubscribe = auth.onAuthStateChanged(user => {
+            unsubscribe();
+            resolve(user);
+        });
+    });
+}
+
 async function checkAdminAccess() {
-    const adminSession = sessionStorage.getItem("adminSession");
-
-    if (!adminSession) {
-        location.replace("admin_login.html");
-        return false;
-    }
-
     try {
-        const admin = JSON.parse(adminSession);
-
-        if (!admin.email || admin.role !== "admin") {
-            throw new Error("Invalid admin session.");
+        const user = await waitForAuthUser();
+        if (!user) {
+            location.replace("admin_login.html");
+            return false;
         }
 
-        const snapshot = await db.collection("admin")
-            .where("email", "==", admin.email)
-            .where("role", "==", "admin")
-            .get();
+        const snap = await db.collection("users").doc(user.uid).get();
+        const profile = snap.exists ? snap.data() : null;
 
-        if (snapshot.empty) {
+        if (!profile || profile.role !== "admin") {
             sessionStorage.removeItem("adminSession");
             setCachedProfile(null);
             location.replace("admin_login.html");
             return false;
         }
 
-        setCachedProfile({
-            email: admin.email,
+        const session = {
+            uid: user.uid,
+            email: user.email || profile.email || "",
+            name: profile.name || profile.displayName || "",
             role: "admin"
-        });
-
+        };
+        setCachedProfile(session);
+        sessionStorage.setItem("adminSession", JSON.stringify(session));
         await refreshDashboardCount();
-
         return true;
-
     } catch (error) {
         sessionStorage.removeItem("adminSession");
         setCachedProfile(null);
@@ -119,9 +121,9 @@ if (productForm) {
     });
 }
 
-document.getElementById("logoutButton")?.addEventListener("click", () => {
+document.getElementById("logoutButton")?.addEventListener("click", async () => {
     sessionStorage.removeItem("adminSession");
-    setCachedProfile(null);
+    await logoutUser();
     location.replace("admin_login.html");
 });
 

@@ -25,18 +25,18 @@ if (loginForm) {
 
         try {
             const result = await auth.signInWithEmailAndPassword(email, password);
+            const profile = await loadUserProfile(result.user);
 
-            const adminSnapshot = await db.collection("admin")
-                .where("email", "==", email)
-                .where("role", "==", "admin")
-                .get();
-
-            if (!adminSnapshot.empty) {
+            if (profile?.role === "admin") {
+                sessionStorage.setItem("adminSession", JSON.stringify({
+                    uid: result.user.uid,
+                    email: result.user.email || email,
+                    name: profile.name || profile.displayName || "",
+                    role: "admin"
+                }));
                 location.href = "admin/dashboard.html";
                 return;
             }
-
-            await loadUserProfile(result.user);
 
             location.href = getNextPage("index.html");
 

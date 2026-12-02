@@ -13,30 +13,37 @@ if (form) {
         showStatus(message, "Checking admin credentials…");
 
         try {
-            const snapshot = await db.collection("admin")
-                .where("email", "==", email)
-                .where("password", "==", password)
-                .where("role", "==", "admin")
-                .get();
+            const result = await auth.signInWithEmailAndPassword(email, password);
+            const snap = await db.collection("users").doc(result.user.uid).get();
+            const profile = snap.exists ? snap.data() : null;
 
-            if (snapshot.empty) {
-                showStatus(message, "Invalid admin email or password.", "error");
+            if (!profile || profile.role !== "admin") {
+                await auth.signOut();
+                setCachedProfile(null);
+                sessionStorage.removeItem("adminSession");
+                showStatus(message, "This account is not an admin. In Firestore, set this user's role to admin.", "error");
                 setBusy(form, false);
                 return;
             }
 
-            const adminData = snapshot.docs[0].data();
-
-            setCachedProfile({
-                email: adminData.email,
-                password: adminData.password,
+            const session = {
+                uid: result.user.uid,
+                email: result.user.email || email,
+                name: profile.name || profile.displayName || "",
                 role: "admin"
-            });
-
+            };
+            setCachedProfile(session);
+            sessionStorage.setItem("adminSession", JSON.stringify(session));
             location.href = "dashboard.html";
-
         } catch (error) {
-            showStatus(message, error.message, "error");
+            const code = error?.code || "";
+            const text = code === "auth/invalid-credential"
+                || code === "auth/wrong-password"
+                || code === "auth/user-not-found"
+                || code === "auth/invalid-email"
+                ? "Invalid admin email or password."
+                : (error.message || "Could not sign in.");
+            showStatus(message, text, "error");
             setBusy(form, false);
         }
     });
