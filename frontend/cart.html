@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase | Cart</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cart.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="index.html">ShopEase</a>
+        <nav>
+            <a href="products.html">Products</a>
+            <a href="cart.html">Cart (<span id="cartCount">0</span>)</a>
+            <a href="orders.html" data-auth="in" hidden>My Orders</a>
+            <a href="profile.html" data-auth="in" hidden>Profile</a>
+            <a href="admin/dashboard.html" data-auth="admin" hidden>Admin</a>
+            <a href="login.html" data-auth="out">Login</a>
+            <a href="register.html" data-auth="out">Register</a>
+            <a href="#" id="logoutLink" data-auth="in" hidden>Logout</a>
+        </nav>
+    </header>
+
+    <main class="page-container">
+        <h1>Your Cart</h1>
+        <p id="cartNotice" class="message" role="status"></p>
+        <div id="cartItems"></div>
+
+        <section class="cart-summary">
+            <strong>Total: <span id="cartTotal">₹0.00</span></strong>
+        </section>
+
+        <section id="checkoutSection" class="checkout" hidden>
+            <h2>Checkout</h2>
+            <p id="loginHint" class="message"></p>
+
+            <form id="checkoutForm" novalidate>
+                <div class="form-grid">
+                    <div class="field wide">
+                        <label for="fullName">Full name</label>
+                        <input id="fullName" type="text" required autocomplete="name">
+                    </div>
+                    <div class="field">
+                        <label for="phone">Phone number</label>
+                        <input id="phone" type="tel" required autocomplete="tel">
+                    </div>
+                    <div class="field wide">
+                        <label for="address">Address</label>
+                        <input id="address" type="text" required autocomplete="street-address">
+                    </div>
+                    <div class="field">
+                        <label for="city">City</label>
+                        <input id="city" type="text" required autocomplete="address-level2">
+                    </div>
+                    <div class="field">
+                        <label for="state">State</label>
+                        <input id="state" type="text" required autocomplete="address-level1">
+                    </div>
+                    <div class="field">
+                        <label for="pincode">PIN code</label>
+                        <input id="pincode" type="text" required inputmode="numeric" autocomplete="postal-code">
+                    </div>
+                    <div class="field">
+                        <label for="paymentMethod">Payment method</label>
+                        <select id="paymentMethod">
+                            <option value="cash_on_delivery">Cash on delivery</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button id="placeOrderButton" class="button" type="submit">Place order</button>
+            </form>
+        </section>
+
+        <p id="cartMessage" class="message" role="status"></p>
+    </main>
+
+    <footer class="site-footer">ShopEase — E-commerce learning project</footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-init.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+
+    <script src="js/nav.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

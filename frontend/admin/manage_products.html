@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Products</title>
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <header class="admin-header">
+        <h2>My Store Admin</h2>
+
+        <div>
+            <a href="dashboard.html" class="header-link">Dashboard</a>
+            <a href="orders.html" class="header-link">Orders</a>
+            <button type="button" id="logoutButton">Logout</button>
+        </div>
+    </header>
+
+    <main class="dashboard">
+
+        <h1>Manage Products</h1>
+        <p>View and manage the products available in your store.</p>
+
+        <button type="button" id="refreshButton">
+            Refresh Products
+        </button>
+
+        <p id="manageMessage" class="status-message" role="status" aria-live="polite"></p>
+
+        <div id="productList" aria-live="polite">
+            Loading products...
+        </div>
+
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="../js/firebase-init.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/api.js"></script>
+
+    <script src="../js/manage_products.js"></script>
+</body>
+</html>

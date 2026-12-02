@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase | My Profile</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="index.html">ShopEase</a>
+        <nav>
+            <a href="products.html">Products</a>
+            <a href="cart.html">Cart (<span id="cartCount">0</span>)</a>
+            <a href="orders.html" data-auth="in" hidden>My Orders</a>
+            <a href="profile.html" data-auth="in" hidden>Profile</a>
+            <a href="admin/dashboard.html" data-auth="admin" hidden>Admin</a>
+            <a href="login.html" data-auth="out">Login</a>
+            <a href="register.html" data-auth="out">Register</a>
+            <a href="#" id="logoutLink" data-auth="in" hidden>Logout</a>
+        </nav>
+    </header>
+
+    <main class="auth-card">
+        <h1>My profile</h1>
+        <p id="profileMessage" class="message" role="status">Loading your profile…</p>
+        <dl id="profileDetails" class="profile-details"></dl>
+        <div id="profileActions" hidden>
+            <a class="button full-width" href="orders.html">View my orders</a>
+            <button id="profileLogout" class="button secondary full-width" type="button">Log out</button>
+        </div>
+    </main>
+
+    <footer class="site-footer">ShopEase — E-commerce learning project</footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-init.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+
+    <script src="js/nav.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

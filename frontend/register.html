@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase | Register</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="index.html">ShopEase</a>
+        <nav>
+            <a href="products.html">Products</a>
+            <a href="cart.html">Cart (<span id="cartCount">0</span>)</a>
+            <a href="orders.html" data-auth="in" hidden>My Orders</a>
+            <a href="profile.html" data-auth="in" hidden>Profile</a>
+            <a href="admin/dashboard.html" data-auth="admin" hidden>Admin</a>
+            <a href="login.html" data-auth="out">Login</a>
+            <a href="register.html" data-auth="out">Register</a>
+            <a href="#" id="logoutLink" data-auth="in" hidden>Logout</a>
+        </nav>
+    </header>
+
+    <main class="auth-card">
+        <h1>Create account</h1>
+        <p>Register to start shopping.</p>
+
+        <form id="registerForm" novalidate>
+            <label for="name">Name</label>
+            <input id="name" type="text" required autocomplete="name">
+
+            <label for="email">Email</label>
+            <input id="email" type="email" required autocomplete="email">
+
+            <label for="password">Password</label>
+            <input id="password" type="password" required minlength="8" autocomplete="new-password">
+
+            <button class="button full-width" type="submit">Register</button>
+        </form>
+
+        <p id="registerMessage" class="message" role="status"></p>
+        <p>Already registered? <a href="login.html">Login</a></p>
+    </main>
+
+    <footer class="site-footer">ShopEase — E-commerce learning project</footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-init.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+
+    <script src="js/nav.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

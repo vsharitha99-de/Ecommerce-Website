@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase | Product details</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/products.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="index.html">ShopEase</a>
+        <nav>
+            <a href="products.html">Products</a>
+            <a href="cart.html">Cart (<span id="cartCount">0</span>)</a>
+            <a href="orders.html" data-auth="in" hidden>My Orders</a>
+            <a href="profile.html" data-auth="in" hidden>Profile</a>
+            <a href="admin/dashboard.html" data-auth="admin" hidden>Admin</a>
+            <a href="login.html" data-auth="out">Login</a>
+            <a href="register.html" data-auth="out">Register</a>
+            <a href="#" id="logoutLink" data-auth="in" hidden>Logout</a>
+        </nav>
+    </header>
+
+    <main class="page-container">
+        <p><a href="products.html">&larr; Back to products</a></p>
+        <p id="productMessage" class="message" role="status">Loading product…</p>
+        <div id="productDetails" class="product-detail"></div>
+    </main>
+
+    <footer class="site-footer">ShopEase — E-commerce learning project</footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-init.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+
+    <script src="js/nav.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/product.js"></script>
+</body>
+</html>

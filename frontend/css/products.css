@@ -1,0 +1,130 @@
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+    margin-top: 24px;
+}
+
+.product-card {
+    padding: 16px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.product-image,
+.product-image-placeholder {
+    width: 100%;
+    height: 180px;
+    border-radius: 10px;
+    object-fit: cover;
+    background: #eeeef6;
+}
+
+.product-card h2 {
+    margin: 14px 0 8px;
+    font-size: 1.1rem;
+}
+
+.product-description {
+    min-height: 40px;
+    color: var(--muted);
+    line-height: 1.4;
+}
+
+.product-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.product-price {
+    font-weight: bold;
+}
+
+/* ---- Additions: search, stock, detail page ---- */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.filters input,
+.filters select {
+    padding: 11px 12px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.filters input {
+    flex: 1 1 220px;
+}
+
+.filters select {
+    flex: 0 1 200px;
+}
+
+.product-card h2 a {
+    color: inherit;
+}
+
+.stock-note {
+    min-height: 1.2em;
+    margin: 0;
+    font-size: 0.85rem;
+    color: #b54708;
+}
+
+.stock-note.out {
+    color: #b42318;
+    font-weight: bold;
+}
+
+.product-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+
+.product-detail:empty {
+    display: none;
+}
+
+.product-detail .product-image,
+.product-detail .product-image-placeholder {
+    height: 380px;
+}
+
+.detail-info h1 {
+    margin-top: 0;
+}
+
+.detail-category {
+    margin: 0;
+    color: var(--muted);
+}
+
+.detail-price {
+    font-size: 1.6rem;
+}
+
+.detail-cart-link {
+    margin-left: 14px;
+}
+
+@media (max-width: 760px) {
+    .product-detail {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .product-detail .product-image,
+    .product-detail .product-image-placeholder {
+        height: 260px;
+    }
+}
