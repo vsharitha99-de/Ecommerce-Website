@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.*
+!.env.example
+serviceAccountKey.json
+*serviceAccount*.json
+.DS_Store
+Thumbs.db
