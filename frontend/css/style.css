@@ -1,35 +1,102 @@
-:root {
-    --brand: #5b4bdb;
-    --brand-dark: #4536bd;
-    --ink: #202433;
-    --muted: #6d7280;
-    --background: #f7f7fb;
-    --border: #e5e6ef;
-    --white: #ffffff;
+/* =========================================================
+   SHOPEASE - MAIN WEBSITE STYLES
+   Homepage, header, navigation, buttons and shared layout
+   ========================================================= */
+
+/* 1. DESIGN VARIABLES */
+/* Force product page background colour */
+body {
+    background-color: #EAE6FF !important;
 }
+
+:root {
+    --brand: #5145cd;
+    --brand-dark: #4035ad;
+    --brand-soft: #eeecff;
+
+    --ink: #191a2e;
+    --muted: #73758a;
+
+    --background: #f8f8fc;
+    --white: #ffffff;
+    --border: #e8e8f0;
+
+    --success: #067647;
+    --success-soft: #d1fadf;
+
+    --danger: #b42318;
+    --danger-soft: #fee4e2;
+
+    --warning: #b54708;
+    --warning-soft: #fef0c7;
+
+    --info: #1d4ed8;
+    --info-soft: #dbeafe;
+
+    --ring: rgba(81, 69, 205, 0.20);
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-xl: 26px;
+
+    --shadow-sm: 0 2px 8px rgba(25, 26, 46, 0.05);
+    --shadow-md: 0 10px 30px rgba(25, 26, 46, 0.09);
+    --shadow-lg: 0 20px 50px rgba(25, 26, 46, 0.14);
+
+    --font-main: "Inter", "Segoe UI", Arial, sans-serif;
+    --transition: 0.25s ease;
+}
+
+/* 2. GLOBAL STYLES */
 
 * {
     box-sizing: border-box;
 }
 
-img {
-    max-width: 100%;
+html {
+    scroll-behavior: smooth;
 }
 
 body {
+    min-height: 100vh;
     margin: 0;
+
+    display: flex;
+    flex-direction: column;
+
     color: var(--ink);
     background: var(--background);
-    font-family: Arial, sans-serif;
+
+    font-family: var(--font-main);
+    font-size: 15px;
+    line-height: 1.6;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    color: var(--ink);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
 }
 
 a {
     color: var(--brand);
     text-decoration: none;
+    transition: color var(--transition);
 }
 
 a:hover {
-    text-decoration: underline;
+    color: var(--brand-dark);
 }
 
 button,
@@ -43,113 +110,894 @@ button {
     cursor: pointer;
 }
 
+:focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+}
+
+/* 3. WEBSITE HEADER */
+
 .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 20px;
-    padding: 18px 7%;
-    background: var(--white);
+
+    gap: 25px;
+    padding: 16px 7%;
+
+    background: rgba(255, 255, 255, 0.96);
+
     border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
 }
 
+/* 4. LOGO */
+
 .logo {
-    font-size: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--ink);
+
+    font-size: 1.65rem;
     font-weight: 800;
+    letter-spacing: -1px;
+
+    white-space: nowrap;
 }
+
+.logo::before {
+    content: "";
+
+    width: 34px;
+    height: 34px;
+
+    border-radius: 11px;
+
+    background: linear-gradient(
+        135deg,
+        #5145cd,
+        #8b7cf6
+    );
+
+    box-shadow: 0 5px 14px rgba(81, 69, 205, 0.30);
+}
+
+.logo:hover {
+    color: var(--brand);
+    text-decoration: none;
+}
+
+/* 5. NAVIGATION */
 
 .site-header nav {
     display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
     flex-wrap: wrap;
-    gap: 18px;
+    gap: 5px;
 }
 
 .site-header nav a {
-    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 9px 13px;
+
+    border-radius: var(--radius-sm);
+
+    color: #48495c;
+
+    font-size: 0.92rem;
+    font-weight: 600;
+
+    transition:
+        background var(--transition),
+        color var(--transition),
+        transform var(--transition);
 }
 
+.site-header nav a:hover {
+    color: var(--brand);
+    background: var(--brand-soft);
+    text-decoration: none;
+}
+
+.site-header nav a[aria-current="page"] {
+    color: var(--brand);
+    background: var(--brand-soft);
+    font-weight: 700;
+}
+
+/* 6. HOMEPAGE HERO SECTION */
+
 .hero {
-    min-height: 370px;
+    position: relative;
+    overflow: hidden;
+
+    min-height: 570px;
+
     display: flex;
     align-items: center;
-    padding: 55px 9%;
+
+    padding: 80px 10%;
+
     color: var(--white);
-    background: linear-gradient(120deg, #28234e, #6959e8);
+
+    background: linear-gradient(
+        120deg,
+        #211b58 0%,
+        #4035ad 48%,
+        #7666ed 100%
+    );
+}
+
+/* Decorative background circles */
+
+.hero::before,
+.hero::after {
+    content: "";
+
+    position: absolute;
+    pointer-events: none;
+
+    border-radius: 50%;
+}
+
+.hero::before {
+    width: 500px;
+    height: 500px;
+
+    top: -180px;
+    right: -70px;
+
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.19),
+        transparent 70%
+    );
+}
+
+.hero::after {
+    width: 380px;
+    height: 380px;
+
+    bottom: -190px;
+    right: 20%;
+
+    background: radial-gradient(
+        circle,
+        rgba(180, 170, 255, 0.30),
+        transparent 70%
+    );
+}
+
+/* Hero content */
+
+.hero > div {
+    position: relative;
+    z-index: 2;
+
+    max-width: 650px;
+}
+
+.hero .eyebrow {
+    display: inline-block;
+
+    margin: 0 0 16px;
+    padding: 8px 15px;
+
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.12);
+
+    color: #e5e1ff;
+
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 2px;
 }
 
 .hero h1 {
-    margin: 8px 0;
-    font-size: clamp(2.5rem, 6vw, 4rem);
-    line-height: 1.05;
+    margin: 12px 0 20px;
+
+    color: var(--white);
+
+    font-size: clamp(3rem, 7vw, 5rem);
+    font-weight: 800;
+
+    line-height: 1.08;
+    letter-spacing: -3px;
 }
 
-.hero p {
-    max-width: 440px;
-    line-height: 1.6;
+.hero p:not(.eyebrow) {
+    max-width: 490px;
+
+    margin: 0 0 32px;
+
+    color: rgba(255, 255, 255, 0.85);
+
+    font-size: 1.12rem;
+    line-height: 1.8;
 }
 
-.eyebrow {
-    color: #d6d1ff;
-    font-size: 0.75rem;
-    font-weight: bold;
-    letter-spacing: 1.5px;
-}
+/* 7. BUTTONS */
 
 .button {
-    display: inline-block;
-    padding: 12px 18px;
-    border: 0;
-    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 46px;
+    padding: 13px 23px;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+
     background: var(--brand);
     color: var(--white);
-    font-weight: bold;
+
+    font-size: 0.95rem;
+    font-weight: 700;
+
+    line-height: 1.4;
     text-align: center;
+
+    box-shadow: 0 5px 14px rgba(81, 69, 205, 0.20);
+
+    transition:
+        background var(--transition),
+        transform var(--transition),
+        box-shadow var(--transition);
 }
 
-.button:hover {
+.button:hover:not(:disabled) {
+    transform: translateY(-2px);
+
     background: var(--brand-dark);
+    color: var(--white);
+
+    box-shadow: 0 9px 20px rgba(81, 69, 205, 0.28);
+
     text-decoration: none;
 }
+
+.button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.button.secondary {
+    background: transparent;
+    color: var(--brand);
+    border: 1px solid var(--brand);
+    box-shadow: none;
+}
+
+.button.secondary:hover:not(:disabled) {
+    background: var(--brand-soft);
+    color: var(--brand-dark);
+}
+
+.hero .button {
+    min-height: 52px;
+    padding: 15px 30px;
+
+    border-radius: 10px;
+
+    background: var(--white);
+    color: var(--brand-dark);
+
+    font-size: 1rem;
+    font-weight: 800;
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.20);
+}
+
+.hero .button:hover:not(:disabled) {
+    background: #f0eeff;
+    color: var(--brand-dark);
+}
+
+/* 8. PAGE LAYOUT */
 
 .full-width {
     width: 100%;
 }
 
 .page-container {
-    max-width: 1150px;
+    width: 100%;
+    max-width: 1200px;
+
     margin: 0 auto;
-    padding: 40px 24px;
+    padding: 45px 25px 60px;
 }
+
+.page-container > h1 {
+    margin-top: 0;
+}
+
+/* 9. MESSAGES */
 
 .message {
     color: var(--muted);
-    line-height: 1.5;
+    line-height: 1.6;
 }
+
+.message.error {
+    color: var(--danger);
+}
+
+.message.success {
+    color: var(--success);
+}
+
+/* 10. FOOTER */
 
 .site-footer {
-    padding: 25px;
-    color: var(--muted);
-    text-align: center;
+    margin-top: auto;
+    padding: 28px 20px;
+
+    background: var(--white);
+
     border-top: 1px solid var(--border);
+
+    color: var(--muted);
+
+    font-size: 0.9rem;
+    text-align: center;
 }
 
-@media (max-width: 650px) {
+/* 11. ACCESSIBILITY */
+
+[hidden] {
+    display: none !important;
+}
+
+.sr-only {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+
+    border: 0;
+}
+
+/* 12. TABLET RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
     .site-header {
-        align-items: flex-start;
-        flex-direction: column;
-        padding: 16px 5%;
+        padding: 15px 4%;
+        gap: 12px;
+    }
+
+    .site-header nav {
+        gap: 2px;
+    }
+
+    .site-header nav a {
+        padding: 8px 10px;
+        font-size: 0.87rem;
     }
 
     .hero {
-        padding: 40px 6%;
-    }
-
-    .page-container {
-        padding: 28px 16px;
+        min-height: 500px;
+        padding: 65px 7%;
     }
 }
 
-/* ---- Additions: shared utilities ---- */
+/* 13. MOBILE RESPONSIVE DESIGN */
+
+@media (max-width: 650px) {
+
+    .site-header {
+        position: relative;
+
+        flex-direction: column;
+        align-items: center;
+
+        gap: 12px;
+        padding: 16px 5%;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    .site-header nav {
+        width: 100%;
+        justify-content: center;
+        gap: 4px;
+    }
+
+    .site-header nav a {
+        padding: 7px 9px;
+        font-size: 0.82rem;
+    }
+
+    .hero {
+        min-height: 440px;
+        padding: 55px 7%;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.7rem, 12vw, 3.7rem);
+        letter-spacing: -2px;
+    }
+
+    .hero p:not(.eyebrow) {
+        font-size: 1rem;
+    }
+
+    .hero .button {
+        width: 100%;
+    }
+
+    .page-container {
+        padding: 30px 17px 45px;
+    }
+
+    .site-footer {
+        padding: 22px 15px;
+    }
+}
+
+/* 14. SMALL MOBILE SCREENS */
+
+@media (max-width: 380px) {
+
+    .site-header nav a {
+        padding: 7px;
+        font-size: 0.76rem;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+}
+
+/* 15. REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+} */
+
+/* =====================================================================
+   frontend/css/style.css
+   ShopEase shared styles - loaded on every storefront page.
+   Contains: design tokens, base styles, header/navigation, home hero,
+   buttons, messages, page layout, footer and utilities.
+   ===================================================================== */
+
+/* ---------- Design tokens (re-theme the whole site from here) ---------- */
+:root {
+    --brand: #4f46e5;
+    --brand-dark: #4338ca;
+    --brand-soft: #eef2ff;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --background: #EAE6FF;
+    --border: #e2e8f0;
+    --white: #ffffff;
+
+    --success: #047857;
+    --success-soft: #d1fae5;
+    --danger: #b91c1c;
+    --danger-soft: #fee2e2;
+    --warning: #b45309;
+    --warning-soft: #fef3c7;
+    --info: #1d4ed8;
+    --info-soft: #dbeafe;
+
+    --ring: rgba(79, 70, 229, 0.22);
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 8px 24px -8px rgba(15, 23, 42, 0.14);
+    --shadow-lg: 0 20px 44px -16px rgba(15, 23, 42, 0.22);
+
+    --font-main: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --transition: 0.2s ease;
+}
+
+/* ---------- Base ---------- */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    color: var(--ink);
+    background: var(--background);
+    font-family: var(--font-main);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    color: var(--ink);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+}
+
+h1 {
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+    font-weight: 800;
+}
+
+a {
+    color: var(--brand);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+a:hover {
+    color: var(--brand-dark);
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+}
+
+/* ---------- Header & navigation ---------- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 12px 6%;
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom: 1px solid var(--border);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    backdrop-filter: saturate(180%) blur(12px);
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+}
+
+.logo::before {
+    content: "";
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--brand);
+    box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.14), 0 4px 10px -3px rgba(79, 70, 229, 0.55);
+}
+
+.logo:hover {
+    color: var(--brand);
+    text-decoration: none;
+}
+
+.site-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+.site-header nav a {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    color: #334155;
+    font-size: 0.92rem;
+    font-weight: 600;
+    transition: background var(--transition), color var(--transition);
+}
+
+.site-header nav a:hover {
+    background: var(--brand-soft);
+    color: var(--brand);
+    text-decoration: none;
+}
+
+/* Register link is the primary call-to-action for visitors */
+.site-header nav a[href="register.html"] {
+    margin-left: 4px;
+    background: var(--brand);
+    color: var(--white);
+}
+
+.site-header nav a[href="register.html"]:hover {
+    background: var(--brand-dark);
+    color: var(--white);
+}
+
+#logoutLink {
+    color: var(--muted);
+}
+
+/* Current page (kept after the hover rules on purpose) */
+.site-header nav a[aria-current="page"] {
+    background: var(--brand-soft);
+    color: var(--brand);
+}
+
+.site-header nav a[href="register.html"][aria-current="page"] {
+    background: var(--brand-dark);
+    color: var(--white);
+}
+
+/* ---------- Home hero ---------- */
+.hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    min-height: 520px;
+    padding: 80px 8%;
+    color: var(--white);
+    background: #1e1b4b;
+}
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    border-radius: 50%;
+}
+
+.hero::before {
+    width: 620px;
+    height: 620px;
+    top: -260px;
+    right: -120px;
+    background: radial-gradient(circle at 35% 35%, rgba(129, 140, 248, 0.55), rgba(79, 70, 229, 0) 68%);
+}
+
+.hero::after {
+    width: 420px;
+    height: 420px;
+    bottom: -220px;
+    right: 24%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.22), rgba(56, 189, 248, 0) 70%);
+}
+
+.hero > div {
+    position: relative;
+    z-index: 1;
+    max-width: 640px;
+}
+
+.eyebrow {
+    display: inline-block;
+    margin: 0 0 14px;
+    padding: 7px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #e0e7ff;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.hero h1 {
+    margin: 6px 0 18px;
+    color: var(--white);
+    font-size: clamp(2.6rem, 6.5vw, 4.6rem);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+}
+
+.hero p:not(.eyebrow) {
+    max-width: 480px;
+    margin: 0 0 32px;
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 1.1rem;
+    line-height: 1.75;
+}
+
+.hero .button {
+    min-height: 52px;
+    padding: 14px 30px;
+    background: var(--white);
+    color: var(--brand-dark);
+    font-size: 1rem;
+    box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.5);
+}
+
+.hero .button:hover:not(:disabled) {
+    background: #eef2ff;
+    color: var(--brand-dark);
+}
+
+/* ---------- Buttons ---------- */
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 22px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: var(--brand);
+    color: var(--white);
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+    box-shadow: 0 1px 2px rgba(79, 70, 229, 0.35);
+    transition: background var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+.button:hover:not(:disabled) {
+    background: var(--brand-dark);
+    color: var(--white);
+    text-decoration: none;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px -8px rgba(79, 70, 229, 0.7);
+}
+
+.button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.button.secondary {
+    background: var(--white);
+    color: var(--ink);
+    border-color: var(--border);
+    box-shadow: none;
+}
+
+.button.secondary:hover:not(:disabled) {
+    background: var(--brand-soft);
+    border-color: var(--brand);
+    color: var(--brand);
+    box-shadow: none;
+}
+
+.full-width {
+    width: 100%;
+}
+
+/* ---------- Page layout ---------- */
+.page-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px 64px;
+}
+
+.page-container > h1 {
+    margin: 8px 0 20px;
+}
+
+/* ---------- Messages / status text ---------- */
+.message {
+    margin: 12px 0;
+    color: var(--muted);
+    line-height: 1.55;
+}
+
+.message:empty {
+    display: none;
+}
+
+.message.error,
+.message.success {
+    padding: 12px 16px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+}
+
+.message.error {
+    background: var(--danger-soft);
+    border-color: #fecaca;
+    color: var(--danger);
+}
+
+.message.success {
+    background: var(--success-soft);
+    border-color: #a7f3d0;
+    color: var(--success);
+}
+
+.message a {
+    margin-left: 6px;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+    margin-top: auto;
+    padding: 28px 20px;
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.88rem;
+    text-align: center;
+}
+
+/* ---------- Utilities ---------- */
 [hidden] {
     display: none !important;
 }
@@ -166,36 +1014,72 @@ button {
     border: 0;
 }
 
-.site-header nav a[aria-current="page"] {
-    color: var(--brand);
-    font-weight: bold;
+/* ---------- Tablet ---------- */
+@media (max-width: 900px) {
+    .site-header {
+        padding: 12px 4%;
+        gap: 12px;
+    }
+
+    .site-header nav a {
+        padding: 8px 10px;
+        font-size: 0.88rem;
+    }
+
+    .hero {
+        min-height: 460px;
+        padding: 64px 6%;
+    }
 }
 
-.button:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-}
-
-.button.secondary {
-    background: transparent;
-    color: var(--brand);
-    border: 1px solid var(--brand);
-}
-
-.button.secondary:hover {
-    background: #efedff;
-}
-
-.message.error {
-    color: #b42318;
-}
-
-.message.success {
-    color: #067647;
-}
-
+/* ---------- Mobile ---------- */
 @media (max-width: 650px) {
+    .site-header {
+        position: static;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        padding: 14px 4% 10px;
+    }
+
     .site-header nav {
-        gap: 12px 16px;
+        width: 100%;
+        justify-content: center;
+        gap: 2px;
+    }
+
+    .site-header nav a {
+        padding: 7px 10px;
+        font-size: 0.84rem;
+    }
+
+    .hero {
+        min-height: 420px;
+        padding: 52px 6%;
+    }
+
+    .hero .button {
+        width: 100%;
+    }
+
+    .page-container {
+        padding: 26px 16px 48px;
+    }
+}
+
+@media (max-width: 380px) {
+    .site-header nav a {
+        padding: 6px 7px;
+        font-size: 0.78rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
     }
 }

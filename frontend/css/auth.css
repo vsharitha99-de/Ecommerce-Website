@@ -1,38 +1,3 @@
-.auth-card {
-    width: min(420px, calc(100% - 32px));
-    margin: 45px auto;
-    padding: 28px;
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-}
-
-.auth-card h1 {
-    margin-top: 0;
-}
-
-.auth-card label {
-    display: block;
-    margin: 16px 0 7px;
-    font-weight: bold;
-}
-
-.auth-card input {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-}
-
-.auth-card input:focus {
-    outline: 2px solid #d8d3ff;
-    border-color: var(--brand);
-}
-
-.auth-card .button {
-    margin-top: 20px;
-}
-
 /* ---- Additions: profile page ---- */
 .profile-details {
     margin: 18px 0;
@@ -52,4 +17,191 @@
 
 #profileActions .button {
     margin-top: 12px;
+} */
+
+
+
+
+/* =====================================================================
+   frontend/css/auth.css
+   Login (login.html), Register (register.html) and Profile (profile.html).
+   Loaded after style.css, which provides the design tokens.
+   ===================================================================== */
+
+/* ---------- Login and Registration layout ---------- */
+
+main.auth-card {
+    display: block;
+    width: calc(100% - 32px);
+    max-width: 460px;
+    margin: 56px auto;
+    padding: 38px 34px;
+    box-sizing: border-box;
+}
+
+/* Keep form inside the card */
+.auth-card form {
+    width: 100%;
+}
+
+/* Input fields */
+.auth-card input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Login and Register buttons */
+.auth-card button.button {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Mobile layout */
+@media (max-width: 480px) {
+    main.auth-card {
+        width: calc(100% - 32px);
+        margin: 24px auto;
+        padding: 28px 20px;
+    }
+}
+
+
+.auth-card {
+    width: calc(100% - 32px);
+    max-width: 460px;
+    box-sizing: border-box;
+    margin: 56px auto;
+    padding: 38px 34px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--brand);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+}
+
+.auth-card h1 {
+    margin: 0 0 6px;
+    font-size: 1.8rem;
+}
+
+.auth-card > p {
+    margin: 0 0 4px;
+    color: var(--muted);
+}
+
+.auth-card form {
+    margin-top: 8px;
+}
+
+.auth-card label {
+    display: block;
+    margin: 18px 0 6px;
+    font-size: 0.86rem;
+    font-weight: 600;
+}
+
+.auth-card input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 46px;
+    padding: 12px 14px;
+    background-color: #F8F9FF;
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.auth-card input:hover {
+    border-color: #A5A0E8;
+}
+
+.auth-card input:focus {
+    outline: none;
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px var(--ring);
+}
+
+.auth-card input::placeholder {
+    color: #94A3B8;
+}
+
+.auth-card .button {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 24px;
+    min-height: 48px;
+}
+
+.auth-card .message {
+    margin: 16px 0 0;
+}
+
+/* Footer links such as "Create an account" / "Login" */
+.auth-card > p:last-child {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-size: 0.92rem;
+    text-align: center;
+}
+
+.auth-card > p:last-child a {
+    font-weight: 700;
+}
+
+/* ---------- Profile page ---------- */
+.profile-details {
+    margin: 20px 0;
+    padding: 2px 20px 18px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.profile-details:empty {
+    display: none;
+}
+
+.profile-details dt {
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.profile-details dd {
+    margin: 4px 0 0;
+    font-size: 1rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+#profileActions .button {
+    margin-top: 12px;
+}
+
+#profileActions .button:first-child {
+    margin-top: 0;
+}
+
+/* The profile page has no trailing link paragraph */
+.auth-card > #profileActions:last-child {
+    margin-top: 4px;
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        width: calc(100% - 32px);
+        margin: 24px auto;
+        padding: 28px 20px;
+        border-radius: var(--radius-lg);
+    }
 }
