@@ -1,118 +1,112 @@
-
 const express = require("express");
-const router = express.Router();
-
-const { db, admin } = require("../config/firebase");
+const Order = require("../models/Order");
+const Product = require("../models/Product");
 const { verifyToken, requireAdmin } = require("../middleware/auth");
 
-// GET orders belonging to the logged-in customer
+const router = express.Router();
+const allowedStatuses = ["pending", "processing", "shipped", "delivered", "cancelled"];
+
+router.post("/", verifyToken, async (req, res) => {
+    try {
+        const items = Array.isArray(req.body.items) ? req.body.items : [];
+        const shipping = req.body.shipping_address || {};
+
+        if (!items.length) {
+            return res.status(400).json({ success: false, message: "Your cart is empty." });
+        }
+
+        const requiredAddress = ["full_name", "phone", "address", "city", "state", "pincode"];
+        if (requiredAddress.some(field => !String(shipping[field] || "").trim())) {
+            return res.status(400).json({ success: false, message: "Please complete all shipping details." });
+        }
+
+        const orderItems = [];
+        for (const item of items) {
+            const quantity = Number(item.quantity);
+            if (!Number.isInteger(quantity) || quantity < 1) {
+                return res.status(400).json({ success: false, message: "Each item needs a valid quantity." });
+            }
+
+            const product = await Product.findById(item.productId);
+            if (!product) {
+                return res.status(404).json({ success: false, message: "A product in the cart was not found." });
+            }
+            if (product.stock < quantity) {
+                return res.status(400).json({ success: false, message: `${product.name} does not have enough stock.` });
+            }
+
+            product.stock -= quantity;
+            await product.save();
+
+            orderItems.push({
+                productId: product._id.toString(),
+                name: product.name,
+                price: product.price,
+                quantity,
+                subtotal: product.price * quantity
+            });
+        }
+
+        const total = orderItems.reduce((sum, item) => sum + item.subtotal, 0);
+        const order = await Order.create({
+            ownerUid: req.user.uid,
+            customerEmail: req.user.email,
+            items: orderItems,
+            total,
+            totalAmount: total,
+            shipping_address: shipping,
+            payment_method: req.body.payment_method || "",
+            status: "pending"
+        });
+
+        res.status(201).json({
+            success: true,
+            message: "Order placed successfully.",
+            orderId: order._id.toString(),
+            order: order.toClient()
+        });
+    } catch (error) {
+        console.error("Place order error:", error.message);
+        res.status(500).json({ success: false, message: "Could not place the order." });
+    }
+});
+
 router.get("/my-orders", verifyToken, async (req, res) => {
     try {
-        const snapshot = await db.collection("orders")
-            .where("ownerUid", "==", req.user.uid)
-            .get();
-
-        const orders = snapshot.docs.map(doc => ({
-            id: doc.id,
-            ...doc.data()
-        }));
-
-        orders.sort((a, b) => {
-            const dateA = a.createdAt?.toDate?.()?.getTime() || 0;
-            const dateB = b.createdAt?.toDate?.()?.getTime() || 0;
-            return dateB - dateA;
-        });
-
-        res.json({
-            success: true,
-            orders
-        });
-
+        const orders = await Order.find({ ownerUid: req.user.uid }).sort({ createdAt: -1 });
+        res.json({ success: true, orders: orders.map(order => order.toClient()) });
     } catch (error) {
         console.error("Get customer orders error:", error.message);
-        res.status(500).json({
-            success: false,
-            message: "Could not retrieve orders."
-        });
+        res.status(500).json({ success: false, message: "Could not retrieve orders." });
     }
 });
 
-// GET all orders (admin only)
 router.get("/", verifyToken, requireAdmin, async (req, res) => {
     try {
-        const snapshot = await db.collection("orders").get();
-
-        const orders = snapshot.docs.map(doc => ({
-            id: doc.id,
-            ...doc.data()
-        }));
-
-        orders.sort((a, b) => {
-            const dateA = a.createdAt?.toDate?.()?.getTime() || 0;
-            const dateB = b.createdAt?.toDate?.()?.getTime() || 0;
-            return dateB - dateA;
-        });
-
-        res.json({
-            success: true,
-            orders
-        });
-
+        const orders = await Order.find().sort({ createdAt: -1 });
+        res.json({ success: true, orders: orders.map(order => order.toClient()) });
     } catch (error) {
         console.error("Get all orders error:", error.message);
-        res.status(500).json({
-            success: false,
-            message: "Could not retrieve orders."
-        });
+        res.status(500).json({ success: false, message: "Could not retrieve orders." });
     }
 });
 
-// UPDATE order status (admin only)
 router.patch("/:id/status", verifyToken, requireAdmin, async (req, res) => {
     try {
         const { status } = req.body;
-
-        const allowedStatuses = [
-            "pending",
-            "processing",
-            "shipped",
-            "delivered",
-            "cancelled"
-        ];
-
         if (!allowedStatuses.includes(status)) {
-            return res.status(400).json({
-                success: false,
-                message: "Invalid order status."
-            });
+            return res.status(400).json({ success: false, message: "Invalid order status." });
         }
 
-        const orderRef = db.collection("orders").doc(req.params.id);
-        const orderDoc = await orderRef.get();
-
-        if (!orderDoc.exists) {
-            return res.status(404).json({
-                success: false,
-                message: "Order not found."
-            });
+        const order = await Order.findByIdAndUpdate(req.params.id, { status }, { new: true });
+        if (!order) {
+            return res.status(404).json({ success: false, message: "Order not found." });
         }
 
-        await orderRef.update({
-            status,
-            updatedAt: admin.firestore.FieldValue.serverTimestamp()
-        });
-
-        res.json({
-            success: true,
-            message: "Order status updated successfully."
-        });
-
+        res.json({ success: true, message: "Order status updated successfully." });
     } catch (error) {
         console.error("Update order status error:", error.message);
-        res.status(500).json({
-            success: false,
-            message: "Could not update order status."
-        });
+        res.status(500).json({ success: false, message: "Could not update order status." });
     }
 });
 

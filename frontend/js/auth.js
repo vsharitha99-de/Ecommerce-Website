@@ -24,14 +24,13 @@ if (loginForm) {
         showStatus(message, "Signing in…");
 
         try {
-            const result = await auth.signInWithEmailAndPassword(email, password);
-            const profile = await loadUserProfile(result.user);
+            const profile = await loginUser(email, password);
 
             if (profile?.role === "admin") {
                 sessionStorage.setItem("adminSession", JSON.stringify({
-                    uid: result.user.uid,
-                    email: result.user.email || email,
-                    name: profile.name || profile.displayName || "",
+                    uid: profile.uid,
+                    email: profile.email || email,
+                    name: profile.name || "",
                     role: "admin"
                 }));
                 location.href = "admin/dashboard.html";
@@ -41,7 +40,7 @@ if (loginForm) {
             location.href = getNextPage("index.html");
 
         } catch (error) {
-            showStatus(message, firebaseErrorMessage(error), "error");
+            showStatus(message, error.message || "Could not sign in.", "error");
             setBusy(loginForm, false);
         }
     });
@@ -62,19 +61,12 @@ if (registerForm) {
         setBusy(registerForm, true);
         showStatus(message, "Creating your account…");
         try {
-            const result = await auth.createUserWithEmailAndPassword(email, password);
-            await result.user.updateProfile({ displayName: name });
-            await db.collection("users").doc(result.user.uid).set({
-                uid: result.user.uid, name, email, role: "customer",
-                createdAt: firebase.firestore.FieldValue.serverTimestamp()
-            });
-            await auth.signOut();
-            setCachedProfile(null);
+            await registerUser(name, email, password);
             showStatus(message, "Account created. Please log in.", "success");
             registerForm.reset();
             setTimeout(() => location.href = "login.html", 1000);
         } catch (error) {
-            showStatus(message, firebaseErrorMessage(error), "error");
+            showStatus(message, error.message || "Could not create the account.", "error");
             setBusy(registerForm, false);
         }
     });

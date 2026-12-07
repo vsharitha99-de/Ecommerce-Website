@@ -1,7 +1,10 @@
+const jwt = require("jsonwebtoken");
+const User = require("../models/User");
 
-const { auth, db } = require("../config/firebase");
+function getSecret() {
+    return process.env.JWT_SECRET || "dev-only-change-me";
+}
 
-// Verify Firebase user login
 async function verifyToken(req, res, next) {
     try {
         const authHeader = req.headers.authorization;
@@ -14,16 +17,25 @@ async function verifyToken(req, res, next) {
         }
 
         const token = authHeader.split(" ")[1];
+        const decoded = jwt.verify(token, getSecret());
+        const user = await User.findById(decoded.uid);
 
-        const decodedToken = await auth.verifyIdToken(token);
+        if (!user) {
+            return res.status(401).json({
+                success: false,
+                message: "Invalid or expired authentication token."
+            });
+        }
 
-        req.user = decodedToken;
+        req.user = {
+            uid: user._id.toString(),
+            email: user.email,
+            role: user.role
+        };
 
         next();
-
     } catch (error) {
         console.error("Authentication error:", error.message);
-
         return res.status(401).json({
             success: false,
             message: "Invalid or expired authentication token."
@@ -31,30 +43,15 @@ async function verifyToken(req, res, next) {
     }
 }
 
-// Verify administrator role from Firestore
-async function requireAdmin(req, res, next) {
-    try {
-        const userDoc = await db.collection("users")
-            .doc(req.user.uid)
-            .get();
-
-        if (!userDoc.exists || userDoc.data().role !== "admin") {
-            return res.status(403).json({
-                success: false,
-                message: "Administrator access required."
-            });
-        }
-
-        next();
-
-    } catch (error) {
-        console.error("Admin verification error:", error.message);
-
-        return res.status(500).json({
+function requireAdmin(req, res, next) {
+    if (req.user?.role !== "admin") {
+        return res.status(403).json({
             success: false,
-            message: "Could not verify administrator access."
+            message: "Administrator access required."
         });
     }
+
+    next();
 }
 
 module.exports = {

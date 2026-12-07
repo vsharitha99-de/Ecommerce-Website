@@ -33,8 +33,7 @@ async function checkAdminAccess() {
             return false;
         }
 
-        const snap = await db.collection("users").doc(user.uid).get();
-        const profile = snap.exists ? snap.data() : null;
+        const profile = await loadUserProfile(user);
 
         if (!profile || profile.role !== "admin") {
             sessionStorage.removeItem("adminSession");

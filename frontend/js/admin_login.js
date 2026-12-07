@@ -13,37 +13,26 @@ if (form) {
         showStatus(message, "Checking admin credentials…");
 
         try {
-            const result = await auth.signInWithEmailAndPassword(email, password);
-            const snap = await db.collection("users").doc(result.user.uid).get();
-            const profile = snap.exists ? snap.data() : null;
+            const profile = await loginUser(email, password);
 
             if (!profile || profile.role !== "admin") {
-                await auth.signOut();
-                setCachedProfile(null);
-                sessionStorage.removeItem("adminSession");
-                showStatus(message, "This account is not an admin. In Firestore, set this user's role to admin.", "error");
+                await logoutUser();
+                showStatus(message, "This account is not an admin.", "error");
                 setBusy(form, false);
                 return;
             }
 
             const session = {
-                uid: result.user.uid,
-                email: result.user.email || email,
-                name: profile.name || profile.displayName || "",
+                uid: profile.uid,
+                email: profile.email || email,
+                name: profile.name || "",
                 role: "admin"
             };
             setCachedProfile(session);
             sessionStorage.setItem("adminSession", JSON.stringify(session));
             location.href = "dashboard.html";
         } catch (error) {
-            const code = error?.code || "";
-            const text = code === "auth/invalid-credential"
-                || code === "auth/wrong-password"
-                || code === "auth/user-not-found"
-                || code === "auth/invalid-email"
-                ? "Invalid admin email or password."
-                : (error.message || "Could not sign in.");
-            showStatus(message, text, "error");
+            showStatus(message, error.message || "Could not sign in.", "error");
             setBusy(form, false);
         }
     });

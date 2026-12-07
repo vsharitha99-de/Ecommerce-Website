@@ -1,7 +1,9 @@
-// ShopEase shared configuration. Load firebase-init.js before this file.
+const API_BASE = "http://localhost:5000";
+
 const STORAGE_KEYS = {
     cart: "shopease_cart",
-    user: "shopease_user"
+    user: "shopease_user",
+    token: "shopease_token"
 };
 
 const ORDER_STATUSES = ["pending", "processing", "shipped", "delivered", "cancelled"];
