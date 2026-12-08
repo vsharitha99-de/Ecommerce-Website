@@ -1,4 +1,4 @@
-const API_BASE = "http://localhost:5000";
+const API_BASE = "https://ecommerce-website-95z2.onrender.com";
 
 const STORAGE_KEYS = {
     cart: "shopease_cart",
